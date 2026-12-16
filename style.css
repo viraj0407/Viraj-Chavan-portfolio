@@ -206,3 +206,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
  html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}.visual-card{transform:none}
 }
+
+.project-preview{margin:0 0 20px;overflow:hidden;border-radius:12px;background:#102822}.project-preview img,.project-preview video{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}.project-preview figcaption{padding:8px 12px;color:#b7d8c9;font-size:11px;letter-spacing:.04em}.project-card[hidden]{display:none!important}.project-card:hover .project-preview img{transform:scale(1.025)}.project-preview img{transition:transform .4s ease}@media(prefers-reduced-motion:reduce){.project-preview img{transition:none}}

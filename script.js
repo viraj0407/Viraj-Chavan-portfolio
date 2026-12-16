@@ -50,7 +50,7 @@ filterButtons.forEach(button => {
 const projectDetails = {
   researchos: {
     eyebrow: "GENAI · RAG · MULTI-AGENT · IN DEVELOPMENT",
-    title: "ResearchOS — Research Intelligence Platform",
+    title: "ResearchPilot — Research Intelligence Platform",
     description: "A research intelligence platform in development to automate academic paper discovery, document analysis, knowledge extraction, and research report generation. The planned architecture uses Search, Reader, Writer, and Critic agents.",
     metrics: [["4 agents","Search · Reader · Writer · Critic"],["Hybrid RAG","FAISS + BM25"],["Reranking","RRF + Cross-Encoder"],["GCN","Topic classification exploration"]],
     steps: [["01","Discovery","Search agent finds relevant research material."],["02","Reading","Reader agent extracts key information from documents."],["03","Synthesis","Writer agent prepares structured research output."],["04","Review","Critic agent evaluates and improves the draft."],["05","Retrieval","Sentence Transformer embeddings, FAISS and BM25 support hybrid retrieval."],["06","Ranking","RRF and Cross-Encoder reranking improve retrieval relevance."]],
@@ -60,7 +60,7 @@ const projectDetails = {
     eyebrow: "PREDICTIVE ANALYTICS · HEALTHCARE",
     title: "Indian Hospital Analysis",
     description: "Analysed 120K+ admission records across 33 hospitals to study operational bottlenecks, patient trends, length-of-stay patterns, and readmission risk. The project combines statistical analysis, predictive modelling, segmentation, and Power BI reporting.",
-    metrics: [["120K+","Admissions"],["33","Hospitals"],["R² 0.87","AI/ML resume metric"],["AUC 0.736","Readmission classification"]],
+    metrics: [["120K+","Admissions"],["33","Hospitals"],["R² 0.87","Length-of-stay prediction"],["AUC 0.736","Readmission classification"]],
     steps: [["01","Data analysis","EDA and statistical hypothesis testing across hospital admissions."],["02","Prediction","Gradient Boosting and Random Forest models for length-of-stay prediction and readmission-risk classification."],["03","Segmentation","K-Means clustering and PCA to identify patient groups."],["04","Communication","Power BI dashboards, ROC/PR curves and heatmaps."]],
     links: [["GitHub repository","https://github.com/viraj0407/Hospital-Analysis"],["Live project","https://hospital-bottleneck-analysis.streamlit.app/"]]
   },
@@ -68,7 +68,7 @@ const projectDetails = {
     eyebrow: "MACHINE LEARNING · DEPLOYED API",
     title: "MindWell AI — Student Wellbeing Score Predictor",
     description: "Built a Scikit-learn preprocessing pipeline across 4,998 student records, transformed 12 input variables into 38 model-ready features, compared regression models, tuned Random Forest, and deployed a FastAPI REST service with Pydantic validation.",
-    metrics: [["4,998","Student records"],["38","Engineered features"],["0.886","Final R²"],["50","Search iterations"]],
+    metrics: [["4,998","Student records"],["38","Engineered features"],["0.871","Final R²"],["50","Search iterations"]],
     steps: [["01","Preprocessing","Scaling, skew transformation, ordinal encoding and one-hot encoding."],["02","Model comparison","Compared three regression models."],["03","Tuning","RandomizedSearchCV with 50 iterations and 5-fold cross-validation."],["04","Deployment","FastAPI REST API with Pydantic input validation on Render."]],
     links: [["GitHub repository","https://github.com/viraj0407/-MindWell-AI-Student-wellbeing-analytics"],["Live project","https://mindwell-ai-student-wellbeing-analytics.onrender.com/"]]
   },
@@ -82,6 +82,7 @@ const projectDetails = {
   }
 };
 
+Object.assign(projectDetails, {"graph": {"eyebrow": "GRAPH NEURAL NETWORKS", "title": "GraphScholar AI", "description": "Classifies research topics from citation networks using GCN, GAT and GraphSAGE, with ONNX inference and an interactive citation explorer.", "metrics": [["3", "Benchmark datasets"], ["81.05%", "PubMed GCN accuracy"], ["30.6 ms", "Cora GAT median latency"]], "steps": [["01", "Citation graph", ""], ["02", "GNN training", ""], ["03", "ONNX inference", ""], ["04", "Interactive explorer", ""]], "links": [["GitHub", "https://github.com/viraj0407/GraphScholar-AI"], ["Live project", "https://graphscholar-ai.onrender.com"]]}, "engine": {"eyebrow": "PREDICTIVE MAINTENANCE", "title": "EngineGuard AI", "description": "Estimates remaining useful life of turbofan engines and detects anomalous sensor patterns using NASA C-MAPSS FD001.", "metrics": [["100 + 100", "Train / test engines"], ["5-fold", "Grouped validation"], ["RUL", "Life estimation"]], "steps": [["01", "Sensor processing", ""], ["02", "Rolling features", ""], ["03", "RUL prediction", ""], ["04", "Early warning", ""]], "links": []}, "emotion": {"eyebrow": "DEEP LEARNING \u00b7 NLP", "title": "EmotiSense", "description": "Classifies text into six emotion categories using a bidirectional GRU neural network and a FastAPI interface.", "metrics": [["6", "Emotion classes"], ["300", "Embedding dimensions"]], "steps": [["01", "Text preprocessing", ""], ["02", "Embedding", ""], ["03", "BiGRU", ""], ["04", "Emotion prediction", ""]], "links": []}, "grocery": {"eyebrow": "FULL-STACK ENGINEERING", "title": "Wholesale Grocery Store", "description": "Built a grocery ordering platform with authentication, cart, checkout, wholesale pricing and administration.", "metrics": [["500+", "Products"], ["10+", "APIs"]], "steps": [["01", "Catalog", ""], ["02", "Authentication", ""], ["03", "Cart and checkout", ""], ["04", "Admin tools", ""]], "links": []}});
 function openProject(key) {
   const project = projectDetails[key];
   if (!project) return;
@@ -97,7 +98,7 @@ function openProject(key) {
   const actions = document.getElementById("modalActions");
   actions.innerHTML = project.links.length
     ? project.links.map(([label,url]) => `<a class="button secondary" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join("")
-    : `<span class="link-note">In development — no public repository or demo URL was listed in the supplied resumes.</span>`;
+    : `<span class="link-note">No public repository or demo link provided.</span>`;
   modalBackdrop.hidden = false;
   document.body.style.overflow = "hidden";
   modalClose.focus();
